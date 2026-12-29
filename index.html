@@ -37,7 +37,7 @@ dialog.doc-viewer{border:0;padding:0;width:min(1040px,94vw);max-width:none;heigh
 .evaluation-panel{margin-top:24px;background:white;border:1px solid var(--line);padding:23px 26px;display:flex;justify-content:space-between;gap:24px;align-items:center}.evaluation-panel h3{font:1.45rem Georgia,serif;margin-bottom:4px}.evaluation-panel p{font-size:.9rem}.evaluation-panel .doc-actions{margin:0;white-space:nowrap}.impact-grid article,.credential,.evaluation-panel{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.impact-grid article:hover,.credential:hover{transform:translateY(-3px);box-shadow:0 8px 24px #1224380d}.doc-link{transition:background .22s ease,transform .22s ease}.doc-link:hover{transform:translateY(-1px)}
 @keyframes enter-soft{from{opacity:.15;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 @keyframes enter-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.animated-enter{animation:enter-soft .52s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--stagger,0ms)}.animate-chart .metric-track i{transform-origin:left;animation:enter-bar .75s cubic-bezier(.22,.61,.36,1) both}
+.animated-enter{animation:enter-soft .72s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--stagger,0ms)}.animate-chart .metric-track i{transform-origin:left;animation:enter-bar 1.05s cubic-bezier(.22,.61,.36,1) both}
 @media(max-width:760px){.evaluation-panel{align-items:flex-start;flex-direction:column;padding:23px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.animated-enter,.animate-chart .metric-track i{animation:none!important;transform:none!important;opacity:1!important}.scroll-progress{display:none!important}.impact-grid article:hover,.credential:hover,.doc-link:hover,.btn:hover,.work-card:hover{transform:none!important}}
 
@@ -115,10 +115,10 @@ const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filt
 function updateNav(){let active=null;for(const sec of sections){if(sec.getBoundingClientRect().top<=140)active=sec.id}for(const a of links){if(active&&a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
 window.addEventListener('scroll',updateNav,{passive:true});updateNav();
 if(motion.matches||!('IntersectionObserver' in window))return;
-function countUp(e){const target=Number(e.dataset.count), suffix=e.dataset.suffix||'', decimals=Number(e.dataset.decimals||0);const format=n=>n.toFixed(decimals)+suffix;let begin=performance.now();function step(now){if(motion.matches){e.textContent=format(target);return}const t=Math.min((now-begin)/920,1), ease=1-Math.pow(1-t,3);e.textContent=format(target*ease);if(t<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+function countUp(e){const target=Number(e.dataset.count), suffix=e.dataset.suffix||'', decimals=Number(e.dataset.decimals||0);const format=n=>n.toFixed(decimals)+suffix;let begin=performance.now();function step(now){if(motion.matches){e.textContent=format(target);return}const t=Math.min((now-begin)/1350,1), ease=1-Math.pow(1-t,2);e.textContent=format(target*ease);if(t<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
 const groups=['.hero-portrait','.fact','.section-head','.timeline-item','.impact-grid article','.research-feature','.work-card','.credential','.degree','.evaluation-panel','.about > div','.resume-panel'];
 const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;const e=entry.target;if(!motion.matches){e.classList.add('animated-enter');e.querySelectorAll('[data-count]').forEach(countUp);if(e.matches('.research-feature'))e.classList.add('animate-chart')}observer.unobserve(e)}},{threshold:.13});
-for(const selector of groups){document.querySelectorAll(selector).forEach((e,i)=>{e.style.setProperty('--stagger',Math.min(i%4,3)*55+'ms');observer.observe(e)})}
+for(const selector of groups){document.querySelectorAll(selector).forEach((e,i)=>{e.style.setProperty('--stagger',Math.min(i%4,3)*75+'ms');observer.observe(e)})}
 })();
 </script>
 </body>
