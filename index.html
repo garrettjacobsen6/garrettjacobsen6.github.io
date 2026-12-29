@@ -48,6 +48,39 @@ dialog.doc-viewer{border:0;padding:0;width:min(1040px,94vw);max-width:none;heigh
 @media(max-width:760px){.hero-grid{padding:48px 0 38px}.hero-portrait{justify-self:center;max-width:320px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:12px 0}.fact{padding:15px 16px}.fact:first-child{padding:15px 16px}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid #ffffff24}.impact-grid{grid-template-columns:1fr}.impact-grid article{min-height:0}}
 @media(prefers-reduced-motion:reduce){.hero-portrait{animation:none!important;transform:none!important}}
 
+
+/* Professional growth roadmap — one-time, progressively paced entrance. */
+.roadmap-section{background:var(--paper)}
+.roadmap-section .section-head p{max-width:435px}
+.roadmap{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.roadmap::before{content:"";position:absolute;top:19px;left:16.666%;right:16.666%;height:2px;background:#d9c496;transform-origin:left}
+.roadmap.roadmap-in-view::before{animation:roadmap-line 2.7s cubic-bezier(.22,.61,.36,1) both}
+.roadmap-stage{position:relative;display:flex;flex-direction:column;min-width:0;padding-top:49px;--roadmap-speed:1s;--roadmap-delay:0ms}
+.roadmap-stage:nth-child(2){--roadmap-speed:1.45s;--roadmap-delay:180ms}
+.roadmap-stage:nth-child(3){--roadmap-speed:1.9s;--roadmap-delay:360ms}
+.roadmap-node{position:absolute;z-index:1;top:9px;left:50%;width:22px;height:22px;transform:translateX(-50%);background:var(--navy);border:5px solid var(--goldlight);border-radius:50%;box-shadow:0 0 0 5px white}
+.roadmap-card{display:flex;flex-direction:column;flex:1;background:linear-gradient(145deg,#17283b,var(--navy));color:white;border:1px solid #b89d6870;border-top:3px solid var(--gold);padding:27px 25px 26px;box-shadow:0 9px 25px #1224380b}
+.roadmap-period{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 12px;color:var(--goldlight);font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.roadmap-years{font:2.65rem/1.1 Georgia,serif;color:#e5cf99;letter-spacing:-.04em;margin:20px 0 6px}
+.roadmap-years span{font:1rem Arial,sans-serif;letter-spacing:0;color:#dbd5c7;margin-left:4px}
+.roadmap-dates{color:#c2cbd5;font-size:.82rem;margin-bottom:21px}
+.roadmap-card h3{font:1.55rem/1.18 Georgia,serif;letter-spacing:-.02em;margin:0 0 17px;min-height:3.65rem}
+.roadmap-card ul{padding:0;margin:0;list-style:none;border-top:1px solid #ffffff25}
+.roadmap-card li{position:relative;padding:11px 0 11px 15px;color:#e0e6ed;font-size:.9rem;line-height:1.47;border-bottom:1px solid #ffffff16}
+.roadmap-card li:last-child{border-bottom:0;padding-bottom:0}
+.roadmap-card li::before{content:"";width:5px;height:5px;background:var(--goldlight);position:absolute;left:0;top:18px;border-radius:50%}
+.roadmap-card li strong{color:#f6e7c4;font-weight:700}
+.roadmap-stage.roadmap-stage-in-view .roadmap-card{animation:roadmap-reveal var(--roadmap-speed) cubic-bezier(.22,.61,.36,1) var(--roadmap-delay) both}
+.roadmap-stage.roadmap-stage-in-view .roadmap-node{animation:roadmap-node var(--roadmap-speed) ease-out var(--roadmap-delay) both}
+@keyframes roadmap-reveal{from{opacity:.62;transform:translateY(19px)}to{opacity:1;transform:translateY(0)}}
+@keyframes roadmap-node{from{box-shadow:0 0 0 5px white,0 0 0 9px #b89d6840}to{box-shadow:0 0 0 5px white,0 0 0 0 #b89d6800}}
+@keyframes roadmap-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(min-width:1001px){.nav{gap:14px;font-size:.82rem}.header-inner{gap:22px}}
+@media(max-width:1000px){.menu-toggle{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;padding:16px 20px 23px;background:var(--navy);border-top:1px solid #ffffff20;flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:13px 8px;border-bottom:1px solid #ffffff18}.nav .nav-highlight{margin-top:12px;text-align:center}}
+@media(max-width:900px){.roadmap{grid-template-columns:1fr;gap:22px;padding-left:31px}.roadmap::before{top:24px;bottom:24px;left:9px;right:auto;width:2px;height:auto;transform-origin:top}.roadmap.roadmap-in-view::before{animation-name:roadmap-line-vertical}.roadmap-stage{padding-top:0}.roadmap-node{top:20px;left:-21px}.roadmap-card{padding:24px}.roadmap-card h3{min-height:0}.roadmap-years{margin-top:15px}}
+@keyframes roadmap-line-vertical{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.roadmap.roadmap-in-view::before,.roadmap-stage.roadmap-stage-in-view .roadmap-card,.roadmap-stage.roadmap-stage-in-view .roadmap-node{animation:none!important;opacity:1!important;transform:none!important}.roadmap-stage.roadmap-stage-in-view .roadmap-node{transform:translateX(-50%)!important}}
+
 </style>
 </head>
 <body><div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -55,7 +88,7 @@ dialog.doc-viewer{border:0;padding:0;width:min(1040px,94vw);max-width:none;heigh
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="#top" aria-label="Garrett Jacobsen home"><span class="brand-mark" aria-hidden="true">GJ</span><span class="brand-name">Garrett Jacobsen</span></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#achievements">Results</a><a href="#portfolio">Portfolio</a><a href="#credentials">Credentials</a><a href="#education">Education</a><a class="nav-highlight" href="#resume">Résumé</a></nav>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#achievements">Results</a><a href="#portfolio">Portfolio</a><a href="#credentials">Credentials</a><a href="#education">Education</a><a href="#roadmap">Career Roadmap</a><a class="nav-highlight" href="#resume">Résumé</a></nav>
 </div></header>
 <main id="main">
 <div class="hero" id="top"><div class="wrap hero-grid">
@@ -92,6 +125,58 @@ dialog.doc-viewer{border:0;padding:0;width:min(1040px,94vw);max-width:none;heigh
 <div class="degree"><div><h3>Master of Science in Supply Chain Management</h3><p>American Military University · American Public University System</p></div><time datetime="2027-01">Expected January 2027</time></div>
 <div class="degree"><div><h3>Bachelor of Science in Education</h3><p>The Ohio State University · Middle Childhood Education</p><div class="doc-actions"><a class="doc-link" data-viewer href="documents/bachelors-diploma.pdf" target="_blank" rel="noopener">View diploma</a><a class="doc-download" href="documents/bachelors-diploma.pdf" download>Download PDF</a></div></div><time datetime="2016">2016</time></div>
 </div></div></section>
+
+<section id="roadmap" class="roadmap-section" aria-labelledby="roadmap-title">
+<div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Professional development</div><h2 id="roadmap-title">Professional growth &amp; career roadmap.</h2></div><p>My planned progression in military logistics leadership, technical expertise and advanced supply chain management.</p></div>
+<ol class="roadmap">
+<li class="roadmap-stage">
+<span class="roadmap-node" aria-hidden="true"></span>
+<article class="roadmap-card">
+<div class="roadmap-period">Short term<span>Planned</span></div>
+<div class="roadmap-years">1–3<span> years</span></div><p class="roadmap-dates">2027–2029</p>
+<h3>Strengthen technical &amp; leadership expertise.</h3>
+<ul>
+<li>Complete my master's degree in supply chain management.</li>
+<li>Advance to Sergeant First Class (E-7) and transition into battalion-level logistics.</li>
+<li>Pursue the ASCM Certified Supply Chain Professional (CSCP).</li>
+<li>Develop ERP and SAP competencies.</li>
+<li>Attend Senior Leader Course and establish a professional mentoring relationship.</li>
+</ul>
+</article></li>
+<li class="roadmap-stage">
+<span class="roadmap-node" aria-hidden="true"></span>
+<article class="roadmap-card">
+<div class="roadmap-period">Mid term<span>Planned</span></div>
+<div class="roadmap-years">3–5<span> years</span></div><p class="roadmap-dates">2029–2031</p>
+<h3>Advanced analytics &amp; organizational leadership.</h3>
+<ul>
+<li>Work toward Master Sergeant (E-8) and explore brigade-level logistics roles.</li>
+<li>Develop <strong>Microsoft Power BI</strong> proficiency and pursue PL-300 certification.</li>
+<li>Strengthen data analytics, visualization, statistical analysis and predictive forecasting skills.</li>
+<li>Explore <strong>Python</strong> for data analysis, automation and inventory optimization.</li>
+<li>Expand SAP expertise and pursue PMI Risk Management Professional (PMI-RMP).</li>
+<li>Mentor junior logistics professionals and apply analytics to operational decisions.</li>
+</ul>
+</article></li>
+<li class="roadmap-stage">
+<span class="roadmap-node" aria-hidden="true"></span>
+<article class="roadmap-card">
+<div class="roadmap-period">Long term<span>Planned</span></div>
+<div class="roadmap-years">5+<span> years</span></div><p class="roadmap-dates">2032 and beyond</p>
+<h3>Strategic leadership &amp; professional impact.</h3>
+<ul>
+<li>Explore doctoral studies in organizational leadership.</li>
+<li>Continue advancing in military logistics leadership and fulfill remaining service commitments.</li>
+<li>Prepare for senior civilian supply chain and operations leadership opportunities.</li>
+<li>Pursue director-level responsibilities where appropriate.</li>
+<li>Contribute to community service and professional mentorship.</li>
+</ul>
+</article></li>
+</ol>
+</div>
+</section>
+
 <section id="resume" class="resume-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Career profile</div><h2>Résumé.</h2></div></div><div class="resume-panel"><div><h3>Professional résumé</h3><p>A one-page résumé summarizing my career experience, measurable achievements, education, and professional credentials.</p></div><div class="actions"><a class="btn" href="documents/garrett-jacobsen-resume.pdf" data-viewer target="_blank" rel="noopener">View résumé</a><a class="btn btn-secondary" href="documents/garrett-jacobsen-resume.pdf" download="Garrett_Jacobsen_Resume.pdf">Download PDF</a></div></div>
 </div></section>
 <div class="closing"><div class="wrap"><div><div class="eyebrow">Professional portfolio</div><h2>Leadership through continuous improvement.</h2><p>Committed to developing people, improving processes and strengthening logistics performance.</p></div><a class="btn btn-outline" href="https://www.linkedin.com/in/garrett-d-jacobsen/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div></div>
@@ -101,7 +186,7 @@ dialog.doc-viewer{border:0;padding:0;width:min(1040px,94vw);max-width:none;heigh
 const dialog=document.querySelector('#doc-viewer'),frame=document.querySelector('#viewer-frame'),viewerOpen=document.querySelector('#viewer-open');
 document.querySelectorAll('a[data-viewer]').forEach(a=>a.addEventListener('click',e=>{if(!dialog.showModal||window.innerWidth<600)return;e.preventDefault();document.querySelector('#viewer-title').textContent=a.closest('article,.degree')?.querySelector('h3')?.textContent||'Document viewer';frame.src=a.href;viewerOpen.href=a.href;dialog.showModal()}));document.querySelector('#viewer-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>frame.removeAttribute('src'));
 
-const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();toggle.focus()}});window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu()});
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();toggle.focus()}});window.addEventListener('resize',()=>{if(window.innerWidth>1000)closeMenu()});
 
 /* Enhance the existing one-page experience without loading external scripts. */
 (function(){
@@ -119,6 +204,9 @@ function countUp(e){const target=Number(e.dataset.count), suffix=e.dataset.suffi
 const groups=['.hero-portrait','.fact','.section-head','.timeline-item','.impact-grid article','.research-feature','.work-card','.credential','.degree','.evaluation-panel','.about > div','.resume-panel'];
 const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;const e=entry.target;if(!motion.matches){e.classList.add('animated-enter');e.querySelectorAll('[data-count]').forEach(countUp);if(e.matches('.research-feature'))e.classList.add('animate-chart')}observer.unobserve(e)}},{threshold:.13});
 for(const selector of groups){document.querySelectorAll(selector).forEach((e,i)=>{e.style.setProperty('--stagger',Math.min(i%4,3)*75+'ms');observer.observe(e)})}
+const roadmapObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;const target=entry.target;if(!motion.matches){if(target.matches('.roadmap'))target.classList.add('roadmap-in-view');else target.classList.add('roadmap-stage-in-view')}roadmapObserver.unobserve(target)}},{threshold:.15});
+document.querySelectorAll('.roadmap,.roadmap-stage').forEach(e=>roadmapObserver.observe(e));
+
 })();
 </script>
 </body>
