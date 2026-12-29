@@ -33,9 +33,19 @@ dialog.doc-viewer{border:0;padding:0;width:min(1040px,94vw);max-width:none;heigh
 @media(max-width:1000px){.impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:13px}}
 @media(max-width:760px){.impact-grid{grid-template-columns:1fr;gap:14px}.impact-grid article{min-height:0}.viewer-head{flex-wrap:wrap;padding:10px 12px}.viewer-head .viewer-controls{gap:10px}.doc-viewer iframe{height:calc(100% - 100px)}}
 @media print{dialog.doc-viewer{display:none!important}}
+
+/* Motion is optional and never hides content or blocks navigation. */
+.scroll-progress{position:fixed;z-index:50;top:0;left:0;width:100%;height:3px;pointer-events:none;display:none;background:transparent}.scroll-progress.enabled{display:block}.scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#9f8047,#e5cf99);transform:scaleX(0);transform-origin:left}
+.evaluation-panel{margin-top:24px;background:white;border:1px solid var(--line);padding:23px 26px;display:flex;justify-content:space-between;gap:24px;align-items:center}.evaluation-panel h3{font:1.45rem Georgia,serif;margin-bottom:4px}.evaluation-panel p{font-size:.9rem}.evaluation-panel .doc-actions{margin:0;white-space:nowrap}.impact-grid article,.credential,.evaluation-panel{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.impact-grid article:hover,.credential:hover{transform:translateY(-3px);box-shadow:0 8px 24px #1224380d}.doc-link{transition:background .22s ease,transform .22s ease}.doc-link:hover{transform:translateY(-1px)}
+@keyframes enter-soft{from{opacity:.15;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes enter-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.animated-enter{animation:enter-soft .52s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--stagger,0ms)}.animate-chart .metric-track i{transform-origin:left;animation:enter-bar .75s cubic-bezier(.22,.61,.36,1) both}
+@media(max-width:760px){.evaluation-panel{align-items:flex-start;flex-direction:column;padding:23px;gap:10px}}
+@media(prefers-reduced-motion:reduce){.animated-enter,.animate-chart .metric-track i{animation:none!important;transform:none!important;opacity:1!important}.scroll-progress{display:none!important}.impact-grid article:hover,.credential:hover,.doc-link:hover,.btn:hover,.work-card:hover{transform:none!important}}
+@media print{.scroll-progress{display:none!important}}
 </style>
 </head>
-<body>
+<body><div class="scroll-progress" aria-hidden="true"><span></span></div>
 <a href="#main" class="skip">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="#top" aria-label="Garrett Jacobsen home"><span class="brand-mark" aria-hidden="true">GJ</span><span class="brand-name">Garrett Jacobsen</span></a>
@@ -57,7 +67,8 @@ dialog.doc-viewer{border:0;padding:0;width:min(1040px,94vw);max-width:none;heigh
 <article class="timeline-item"><div class="when">Oct 2020 – Apr 2023</div><div><h3>Readiness &amp; Training NCO / Supply Sergeant</h3><p class="org">Ohio Army National Guard · Firefighting organization</p><p>Coordinated equipment accountability, sourcing, procurement, distribution and readiness support. Served in an acting readiness and training role while leading personnel and maintaining continuity of operations.</p></div></article>
 <article class="timeline-item"><div class="when">Jul 2016 – Sep 2020</div><div><h3>Mathematics &amp; STEM Educator</h3><p class="org">New London Local Schools</p><p>Developed structured lesson plans and differentiated instruction. Used student performance data to improve learning outcomes and received a Highly Effective Teacher rating.</p></div></article>
 </div><aside class="expertise"><h3>Areas of expertise</h3><ul><li>Supply chain &amp; inventory management</li><li>Military logistics &amp; operational readiness</li><li>Project management</li><li>Lean Six Sigma &amp; continuous improvement</li><li>Data analysis &amp; forecasting</li><li>ERP systems · SAP GUI · Excel</li><li>Procurement &amp; strategic sourcing</li><li>Team development &amp; training</li></ul></aside></div></div></section>
-<section id="achievements" class="achievements"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Leadership &amp; results</div><h2>Documented performance.</h2></div><p>Selected achievements from my military performance evaluation, translated into a professional context.</p></div><div class="impact-grid"><article><strong>99%</strong><h3>Supply discipline inspection</h3><p>Achieved a 99% rating and mentored junior supply personnel through inspection preparation.</p></article><article><strong>80%</strong><h3>Process reduction</h3><p>Developed a Lean-based QR ordering system to streamline administrative supply processes.</p></article><article><strong>96%</strong><h3>First-attempt pass rate</h3><p>Led peer mentorship during military occupational training; 25 of 26 students passed on their first attempt.</p></article><article><strong>Most Qualified</strong><h3>Senior-rater evaluation</h3><p>Recognized for technical expertise, leadership, and potential to serve in positions of greater responsibility.</p></article></div></div></section>
+<section id="achievements" class="achievements"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Leadership &amp; results</div><h2>Documented performance.</h2></div><p>Selected achievements from my military performance evaluation, translated into a professional context.</p></div><div class="impact-grid"><article><strong data-count="99" data-suffix="%" aria-label="99 percent">99%</strong><h3>Supply discipline inspection</h3><p>Achieved a 99% rating and mentored junior supply personnel through inspection preparation.</p></article><article><strong data-count="80" data-suffix="%" aria-label="80 percent">80%</strong><h3>Process reduction</h3><p>Developed a Lean-based QR ordering system to streamline administrative supply processes.</p></article><article><strong data-count="96" data-suffix="%" aria-label="96 percent">96%</strong><h3>First-attempt pass rate</h3><p>Led peer mentorship during military occupational training; 25 of 26 students passed on their first attempt.</p></article><article><strong>Most Qualified</strong><h3>Senior-rater evaluation</h3><p>Recognized for technical expertise, leadership, and potential to serve in positions of greater responsibility.</p></article></div>
+<div class="evaluation-panel"><div><h3>NCO Evaluation Report</h3><p>Annual evaluation · April 2025–April 2026 · Public-facing redacted copy</p></div><div class="doc-actions"><a class="doc-link" href="documents/ncoer-redacted.pdf" data-viewer target="_blank" rel="noopener">View NCOER</a><a class="doc-download" href="documents/ncoer-redacted.pdf" download>Download PDF</a></div></div></div></section>
 <section id="portfolio"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Academic portfolio · BUSN697</div><h2>Selected research.</h2></div><p>Graduate research connecting supply chain theory with operational decisions, asset lifecycle management and analytical methods.</p></div>
 <div class="research-grid">
 <article class="research-feature">
@@ -92,6 +103,24 @@ const dialog=document.querySelector('#doc-viewer'),frame=document.querySelector(
 document.querySelectorAll('a[data-viewer]').forEach(a=>a.addEventListener('click',e=>{if(!dialog.showModal||window.innerWidth<600)return;e.preventDefault();document.querySelector('#viewer-title').textContent=a.closest('article,.degree')?.querySelector('h3')?.textContent||'Document viewer';frame.src=a.href;viewerOpen.href=a.href;dialog.showModal()}));document.querySelector('#viewer-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>frame.removeAttribute('src'));
 
 const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();toggle.focus()}});window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu()});
+
+/* Enhance the existing one-page experience without loading external scripts. */
+(function(){
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const progress=document.querySelector('.scroll-progress');
+let scheduled=false;
+function updateProgress(){scheduled=false;const doc=document.documentElement;const max=doc.scrollHeight-window.innerHeight;const n=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;progress.firstElementChild.style.transform='scaleX('+n+')'}
+if(!motion.matches){progress.classList.add('enabled');window.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(updateProgress)}},{passive:true});window.addEventListener('resize',updateProgress);updateProgress()}
+const links=[...document.querySelectorAll('.nav a[href^="#"]')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function updateNav(){let active=null;for(const sec of sections){if(sec.getBoundingClientRect().top<=140)active=sec.id}for(const a of links){if(active&&a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
+window.addEventListener('scroll',updateNav,{passive:true});updateNav();
+if(motion.matches||!('IntersectionObserver' in window))return;
+function countUp(e){const target=Number(e.dataset.count);const suffix=e.dataset.suffix||'';let begin=performance.now();function step(now){if(motion.matches){e.textContent=target+suffix;return}const t=Math.min((now-begin)/900,1);const ease=1-Math.pow(1-t,3);e.textContent=Math.round(target*ease)+suffix;if(t<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+const groups=['.section-head','.timeline-item','.impact-grid article','.research-feature','.work-card','.credential','.degree','.evaluation-panel','.about > div','.resume-panel'];
+const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;const e=entry.target;if(!motion.matches){e.classList.add('animated-enter');e.querySelectorAll('[data-count]').forEach(countUp);if(e.matches('.research-feature'))e.classList.add('animate-chart')}observer.unobserve(e)}},{threshold:.13});
+for(const selector of groups){document.querySelectorAll(selector).forEach((e,i)=>{e.style.setProperty('--stagger',Math.min(i%4,3)*55+'ms');observer.observe(e)})}
+})();
 </script>
 </body>
 </html>
